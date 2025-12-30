@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>生成图标</title>
+</head>
+<body>
+    <canvas id="canvas192" width="192" height="192"></canvas>
+    <canvas id="canvas512" width="512" height="512"></canvas>
+    <script>
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            
+            // 背景渐变
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, size * 0.15);
+            ctx.fill();
+            
+            // 绘制拼图图案
+            const pieceSize = size * 0.25;
+            const startX = size * 0.2;
+            const startY = size * 0.2;
+            
+            const colors = ['#f093fb', '#f5576c', '#4facfe', '#00f2fe'];
+            let colorIndex = 0;
+            
+            for (let row = 0; row < 2; row++) {
+                for (let col = 0; col < 2; col++) {
+                    ctx.fillStyle = colors[colorIndex++];
+                    const x = startX + col * pieceSize * 1.1;
+                    const y = startY + row * pieceSize * 1.1;
+                    ctx.beginPath();
+                    ctx.roundRect(x, y, pieceSize, pieceSize, pieceSize * 0.1);
+                    ctx.fill();
+                    
+                    // 边框
+                    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                    ctx.lineWidth = size * 0.01;
+                    ctx.stroke();
+                }
+            }
+            
+            // 下载链接
+            const link = document.createElement('a');
+            link.download = `icon-${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        // 需要 roundRect polyfill
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+                if (w < 2 * r) r = w / 2;
+                if (h < 2 * r) r = h / 2;
+                this.moveTo(x + r, y);
+                this.arcTo(x + w, y, x + w, y + h, r);
+                this.arcTo(x + w, y + h, x, y + h, r);
+                this.arcTo(x, y + h, x, y, r);
+                this.arcTo(x, y, x + w, y, r);
+                this.closePath();
+            };
+        }
+        
+        drawIcon(document.getElementById('canvas192'), 192);
+        drawIcon(document.getElementById('canvas512'), 512);
+        
+        alert('图标已生成并下载！请将 icon-192.png 和 icon-512.png 放入 puzzle-game 文件夹');
+    </script>
+</body>
+</html>

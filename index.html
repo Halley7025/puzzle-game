@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <title>创意拼图游戏</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🧩 创意拼图</h1>
+            <p class="subtitle">上传图片，自由拼接</p>
+        </header>
+
+        <!-- 上传区域 -->
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-box" id="uploadBox">
+                <div class="upload-icon">📷</div>
+                <p>点击或拖拽上传图片</p>
+                <input type="file" id="imageInput" accept="image/*" hidden>
+            </div>
+            
+            <div class="settings">
+                <label>
+                    拼图块数：
+                    <select id="pieceCount">
+                        <option value="9">3×3 (9块)</option>
+                        <option value="16" selected>4×4 (16块)</option>
+                        <option value="25">5×5 (25块)</option>
+                        <option value="36">6×6 (36块)</option>
+                        <option value="49">7×7 (49块)</option>
+                    </select>
+                </label>
+                <button class="btn btn-primary" id="startBtn" disabled>开始拼图</button>
+            </div>
+            
+            <div class="preview-container" id="previewContainer" style="display: none;">
+                <img id="previewImage" alt="预览图片">
+            </div>
+        </div>
+
+        <!-- 游戏区域 -->
+        <div class="game-section" id="gameSection" style="display: none;">
+            <div class="game-toolbar">
+                <button class="btn btn-small" id="showOriginal">查看原图</button>
+                <button class="btn btn-small" id="shuffleBtn">重新打乱</button>
+                <button class="btn btn-small btn-danger" id="resetBtn">重新选择</button>
+            </div>
+            
+            <!-- 画布区域 - 用于自由拼接 -->
+            <div class="canvas-container" id="canvasContainer">
+                <div class="canvas-area" id="canvasArea"></div>
+            </div>
+            
+            <!-- 拼图块托盘 -->
+            <div class="pieces-tray" id="piecesTray">
+                <div class="tray-header">
+                    <span>拼图块</span>
+                    <button class="btn btn-mini" id="toggleTray">收起</button>
+                </div>
+                <div class="tray-content" id="trayContent"></div>
+            </div>
+        </div>
+
+        <!-- 原图查看模态框 -->
+        <div class="modal" id="originalModal">
+            <div class="modal-content">
+                <img id="originalImage" alt="原图">
+                <button class="btn btn-primary" id="closeModal">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
